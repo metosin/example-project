@@ -23,6 +23,11 @@
                          metosin/ring-swagger-ui {:mvn/version "5.33.0"}
                          metosin/ring-http-response {:mvn/version "0.9.4"}
                          metosin/muuntaja {:mvn/version "0.6.12"}
+                         ;; jsonista 1.0.2 for Jackson 2.22.3 (security fixes; reitit and
+                         ;; muuntaja bring older ones). ring-core is listed so the
+                         ;; dependency graph (pom, nearest wins) matches tools.deps.
+                         metosin/jsonista {:mvn/version "1.0.2"}
+                         ring/ring-core {:mvn/version "1.15.6"}
                          camel-snake-kebab/camel-snake-kebab {:mvn/version "0.4.3"}
                          ch.qos.logback/logback-classic {:mvn/version "1.6.8"}
                          ;; Add the logging wrappers for log APIs that are used by the Java libs
