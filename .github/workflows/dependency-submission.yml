@@ -12,7 +12,7 @@ on:
 
 env:
   # Keep in sync with ci.yml
-  JAVA_VERSION: 17
+  JAVA_VERSION: 21
   CLOJURE_CLI_VERSION: 1.12.7.1681
 
 permissions:
