@@ -4,7 +4,7 @@
 # NOTE: Consider building your own distroless base image and with minimal java (jlink)?
 
 # No need for any clojure deps since the uberjar has already been built
-FROM openjdk:17
+FROM eclipse-temurin:21-jre
 WORKDIR /
 
 # Note the very tight .dockerignore which only exposes target/app.jar to the build context.

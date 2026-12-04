@@ -9,7 +9,8 @@ permissions:
 
 env:
   # Keep in sync with the Dockerfile base image and dependency-submission.yml
-  JAVA_VERSION: 17
+  # shadow-cljs 3 needs Java 21+
+  JAVA_VERSION: 21
   CLOJURE_CLI_VERSION: 1.12.7.1681
   BB_VERSION: 1.13.230
   NODE_VERSION: 24

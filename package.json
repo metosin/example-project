@@ -14,7 +14,7 @@
     "karma-chrome-launcher": "^3.2.0",
     "karma-cljs-test": "^0.1.0",
     "react-refresh": "^0.14.2",
-    "shadow-cljs": "2.28.15"
+    "shadow-cljs": "3.5.15"
   },
   "dependencies": {
     "@emotion/react": "^11.13.3",

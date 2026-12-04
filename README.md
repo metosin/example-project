@@ -48,6 +48,8 @@ Open questions?
 
 ## Code style and tooling
 
+- Java 21+ is needed for development and the build (shadow-cljs 3); the
+  backend itself runs on Java 17+ (Ring's Jetty 12 adapter)
 - [Editors](./docs/editors.md)
 - [Clj-kondo config](./.clj-kondo/config.edn)
 - [Clojure-LSP config](./.lsp/config.edn)
@@ -57,7 +59,9 @@ Open questions?
   `pom.xml` generated from `deps.edn` is submitted to GitHub's dependency
   graph, so Dependabot alerts cover the Clojure deps (npm deps are read from
   `package-lock.json` directly). Dependabot alerts need to be enabled in the
-  repository settings.
+  repository settings. The pom is resolved Maven-style (nearest wins), not
+  like tools.deps (newest wins), so `deps.edn` lists some transitive deps
+  (e.g. ring-core) directly to keep the graph matching the real classpath.
 
 ## Variants
 
