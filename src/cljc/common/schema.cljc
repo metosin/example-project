@@ -5,9 +5,9 @@
             [malli.util :as mu]))
 
 (malli.registry/set-default-registry!
-  (malli.registry/composite-registry
-    (m/default-schemas)
-    (malli.time/schemas)))
+ (malli.registry/composite-registry
+  (m/default-schemas)
+  (malli.time/schemas)))
 
 (def todo
   [:map

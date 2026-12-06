@@ -1,0 +1,11 @@
+{:indent-line-comments? true
+ :extra-indents {;; Macros that take a body, so their body is indented by 2 like defn's
+                 hiccup2.core/html [[:block 1]]
+                 ;; re-frame registrations: handler indented like a defn body
+                 re-frame.core/reg-event-db [[:inner 0]]
+                 re-frame.core/reg-event-fx [[:inner 0]]
+                 re-frame.core/reg-event-ctx [[:inner 0]]
+                 re-frame.core/reg-sub [[:inner 0]]
+                 re-frame.core/reg-sub-raw [[:inner 0]]
+                 re-frame.core/reg-fx [[:inner 0]]
+                 re-frame.core/reg-cofx [[:inner 0]]}}

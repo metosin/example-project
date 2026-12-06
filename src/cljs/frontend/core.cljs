@@ -63,32 +63,32 @@
 (defui todo-item
   [{:keys [todo]}]
   (let [{:keys [id text status]} todo]
-     ($ Stack
-        {:direction "row"
-         :sx #js {:alignItems "center"}}
-        ($ Checkbox
-           {:checked (= :resolved status)
-            :on-change (fn [_e]
-                          (rf/dispatch [::h/save-changes id {:status (if (= :resolved status)
-                                                                        :unresolved
-                                                                        :resolved)}]))})
-        ($ editable-text
-           {:text text
-            :resolved (= :resolved status)
-            :on-done-editing (fn [text]
-                                (rf/dispatch [::h/save-changes id {:text text}]))})
-        ($ Button
-           {:on-click (fn [_e]
-                         (rf/dispatch [::h/remove id]))
-            :sx #js {:color "error.main"
-                     :fontSize "1.5rem"}}
-           ($ SvgIcon
-              {:component Cross})))))
+    ($ Stack
+       {:direction "row"
+        :sx #js {:alignItems "center"}}
+       ($ Checkbox
+          {:checked (= :resolved status)
+           :on-change (fn [_e]
+                        (rf/dispatch [::h/save-changes id {:status (if (= :resolved status)
+                                                                     :unresolved
+                                                                     :resolved)}]))})
+       ($ editable-text
+          {:text text
+           :resolved (= :resolved status)
+           :on-done-editing (fn [text]
+                              (rf/dispatch [::h/save-changes id {:text text}]))})
+       ($ Button
+          {:on-click (fn [_e]
+                       (rf/dispatch [::h/remove id]))
+           :sx #js {:color "error.main"
+                    :fontSize "1.5rem"}}
+          ($ SvgIcon
+             {:component Cross})))))
 
 (defui app []
   (let [todos (use-subscribe [::s/todos])]
     (uix/use-effect (fn []
-                       (rf/dispatch [::h/get-todos]))
+                      (rf/dispatch [::h/get-todos]))
                     [])
     ($ Stack
        {:direction "column"}
@@ -107,7 +107,7 @@
                    :todo todo})))))))
 
 (def theme (createTheme
-             #js {:components #js {:Checkbox #js {}}}))
+            #js {:components #js {:Checkbox #js {}}}))
 
 (defui app-wrapper []
   ($ ThemeProvider
@@ -120,7 +120,7 @@
   ;; This def is also running in Karma tests, where the element isn't available.
   ;; Avoid errors, we won't need the react root there?
   (when-let [el (js/document.getElementById "app")]
-     (uix.dom/create-root el)))
+    (uix.dom/create-root el)))
 
 (defn render []
   (uix.dom/render-root ($ app-wrapper) root))

@@ -13,6 +13,14 @@ include the config in the repo?
 [LSP configuration](../.lsp/config.edn) is included in the repo. It is shared for all editors
 that use LSP (Vim, Emacs, VS Code).
 
+Formatting uses [cljfmt](https://github.com/weavejester/cljfmt) with
+[`.cljfmt.edn`](../.cljfmt.edn), which Clojure-LSP also reads. Check or fix
+the whole project with `bb format-check` / `bb format` (needs the `cljfmt`
+binary on `PATH`; CI uses cljfmt 0.16.6, other versions may format slightly
+differently). When adding a macro that takes a body, add it to
+`:extra-indents` there (re-frame's `reg-*` functions are listed there too, so
+their handlers are indented like a `defn` body).
+
 ## Vim
 
 ### [Vim-iced](https://liquidz.github.io/vim-iced/#quick_start)

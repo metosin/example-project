@@ -22,10 +22,9 @@
   (b/copy-dir {:src-dirs ["src/clj" "src/cljc" "resources" "target/release"]
                :target-dir class-dir})
 
-  #_
-  (b/compile-clj {:basis @basis
-                  :ns-compile '[backend.main]
-                  :class-dir class-dir})
+  #_(b/compile-clj {:basis @basis
+                    :ns-compile '[backend.main]
+                    :class-dir class-dir})
 
   (b/uber {:class-dir class-dir
            :uber-file uber-file
