@@ -1,5 +1,5 @@
 #!/bin/bash
-# Run cljfmt on all tracked Clojure files and the clj-kondo config.
+# Run cljfmt on all git-tracked Clojure and EDN files.
 # Only git-tracked files, so build caches (target/, .shadow-cljs/, node_modules/)
 # are never scanned. .clj-kondo/imports/ are configs imported from libraries,
 # which are kept as they are. tests.edn starts with a top-level #kaocha/v1 tag,

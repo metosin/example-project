@@ -16,7 +16,8 @@ that use LSP (Vim, Emacs, VS Code).
 Formatting uses [cljfmt](https://github.com/weavejester/cljfmt) with
 [`.cljfmt.edn`](../.cljfmt.edn), which Clojure-LSP also reads. Check or fix
 the whole project with `bb format-check` / `bb format` (needs the `cljfmt`
-binary on `PATH`). When adding a macro that takes a body, add it to
+binary on `PATH`; CI uses cljfmt 0.16.6, other versions may format slightly
+differently). When adding a macro that takes a body, add it to
 `:extra-indents` there (re-frame's `reg-*` functions are listed there too, so
 their handlers are indented like a `defn` body).
 
