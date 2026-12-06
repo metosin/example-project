@@ -1,4 +1,4 @@
-(ns backend.routes 
+(ns backend.routes
   (:require [backend.api.todo :as todo]
             [clojure.edn :as edn]
             [clojure.java.io :as io]
@@ -75,49 +75,49 @@
 
 (defn app [env]
   (ring/ring-handler
-    (ring/router
-      ["/api"
-       ["/todo"
-        [""
-         {:get {:summary "Return a list of todo items"
-                :handler #'todo/get-todos
-                :responses {200 {:body [:sequential schema/todo]}}}
-          :post {:summary "Create a todo item"
-                 :handler #'todo/create-todo
-                 :responses {200 {:body schema/todo}}
-                 :parameters {:body schema/new-todo}}}]
-        ["/:id"
-         {:parameters {:path [:map [:id :int]]}
-          :put {:parameters {:body schema/update-todo}
-                :responses {200 {:body schema/todo}}
-                :handler #'todo/update-todo}
-          :delete {:handler #'todo/delete-todo}}]]
-       ["/openapi.json" {:no-doc true
-                         :get {:openapi {:info {:title "Example API"
-                                                :version "1.0.0"}}
-                               :handler (openapi/create-openapi-handler)}}]
-       ["/docs/*" {:no-doc true
-                   :get (swagger-ui/create-swagger-ui-handler {:url "/api/openapi.json"})}]]
-      {:data {:muuntaja muuntaja-instance
-              :coercion malli.coercion/coercion
-              :middleware [muuntaja/format-middleware
-                           (reitit.ring.middleware.exception/create-exception-middleware {:reitit.ring.middleware.exception/default default-error-handler})
-                           ring.coercion/coerce-exceptions-middleware
-                           ring.coercion/coerce-request-middleware
-                           ring.coercion/coerce-response-middleware
-                           [wrap-database-middleware (:db env)]]}})
-    ;; Default handler - handle resources (js files), index.html and 404 for API endpoints
-    (ring/routes
-      (ring/create-resource-handler {:path ""
-                                     :root "public"})
-      (ring/ring-handler
-        (ring/router
-          [""
-           ["/api/*" {:handler (fn [_req]
-                                 (resp/not-found))}]
-           ;; Return index.html for any non-API routes for History API routing
-           ["/*" {:get {:handler (fn [_req] (resp/ok (str (index))))}}]]
-          {:conflicts nil})))))
+   (ring/router
+    ["/api"
+     ["/todo"
+      [""
+       {:get {:summary "Return a list of todo items"
+              :handler #'todo/get-todos
+              :responses {200 {:body [:sequential schema/todo]}}}
+        :post {:summary "Create a todo item"
+               :handler #'todo/create-todo
+               :responses {200 {:body schema/todo}}
+               :parameters {:body schema/new-todo}}}]
+      ["/:id"
+       {:parameters {:path [:map [:id :int]]}
+        :put {:parameters {:body schema/update-todo}
+              :responses {200 {:body schema/todo}}
+              :handler #'todo/update-todo}
+        :delete {:handler #'todo/delete-todo}}]]
+     ["/openapi.json" {:no-doc true
+                       :get {:openapi {:info {:title "Example API"
+                                              :version "1.0.0"}}
+                             :handler (openapi/create-openapi-handler)}}]
+     ["/docs/*" {:no-doc true
+                 :get (swagger-ui/create-swagger-ui-handler {:url "/api/openapi.json"})}]]
+    {:data {:muuntaja muuntaja-instance
+            :coercion malli.coercion/coercion
+            :middleware [muuntaja/format-middleware
+                         (reitit.ring.middleware.exception/create-exception-middleware {:reitit.ring.middleware.exception/default default-error-handler})
+                         ring.coercion/coerce-exceptions-middleware
+                         ring.coercion/coerce-request-middleware
+                         ring.coercion/coerce-response-middleware
+                         [wrap-database-middleware (:db env)]]}})
+   ;; Default handler - handle resources (js files), index.html and 404 for API endpoints
+   (ring/routes
+    (ring/create-resource-handler {:path ""
+                                   :root "public"})
+    (ring/ring-handler
+     (ring/router
+      [""
+       ["/api/*" {:handler (fn [_req]
+                             (resp/not-found))}]
+       ;; Return index.html for any non-API routes for History API routing
+       ["/*" {:get {:handler (fn [_req] (resp/ok (str (index))))}}]]
+      {:conflicts nil})))))
 
 (defmethod ig/init-key :web/routes [_ env]
   (app env))

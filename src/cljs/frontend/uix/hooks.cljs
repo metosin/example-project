@@ -49,8 +49,8 @@
                     ;; When the ref is updated, schedule all listeners in a batch
                     (when-let [listeners (.-react-listeners ref)]
                       (scheduler/unstable_scheduleCallback scheduler/unstable_ImmediatePriority
-                        #(doseq [listener @listeners]
-                          (listener)))))]
+                                                           #(doseq [listener @listeners]
+                                                              (listener)))))]
     (if (nil? rat)
       (ratom/run-in-reaction
        #(-deref ref) ref key on-change {:no-cache true})

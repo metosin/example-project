@@ -12,5 +12,5 @@
          (select-keys (:body (todo/create-todo {:db (db)
                                                 :parameters {:body {:text "foobar"}}}))
                       [:text])))
-  
+
   (is (= 1 (count (:body (todo/get-todos {:db (db)}))))))
