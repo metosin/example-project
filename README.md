@@ -53,6 +53,12 @@ Open questions?
 - [Editors](./docs/editors.md)
 - [Clj-kondo config](./.clj-kondo/config.edn)
 - [Clojure-LSP config](./.lsp/config.edn)
+- [cljfmt config](./.cljfmt.edn): cljfmt defaults (community style
+  indentation) and `:indent-line-comments? true`, plus `:extra-indents` for
+  macros that take a body and for re-frame's `reg-*` functions (handler
+  indented like a `defn` body). `bb format` formats the git-tracked Clojure files,
+  `bb format-check` checks them. Clojure-LSP reads the same config, so
+  formatting from the editor matches.
 - [CI (GitHub Actions)](./.github/workflows/ci.yml): clj-kondo, Clojure tests
   against Postgres, ClojureScript tests with Karma, uberjar build
 - [Dependency submission](./.github/workflows/dependency-submission.yml):
