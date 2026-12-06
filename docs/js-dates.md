@@ -39,7 +39,9 @@ backend and frontend.
 
 Shadow-cljs release build size of the example app (`npx shadow-cljs release app`,
 `main.js`, gzip with `gzip -9`, measured 2026-11 by switching the example's
-`Instant` reading to date-fns in an experiment):
+`Instant` reading to date-fns in an experiment, with React 18, MUI 6 and
+js-joda 5; with React 19, MUI 9 and js-joda 6 the js-joda build is 1,150 kB /
+295 kB, so compare the rows to each other, not to a current build):
 
 | Setup | main.js | gzip |
 |---|---|---|

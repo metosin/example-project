@@ -63,7 +63,8 @@
                          metosin/reitit-frontend {:mvn/version "0.11.0"}
                          com.pitch/uix.core {:mvn/version "1.4.9"}
                          com.pitch/uix.dom {:mvn/version "1.4.9"}
-                         ;; re-frame (1.4.7) declares reagent as a provided dependency
+                         ;; Used directly by frontend.uix.hooks; re-frame and reagent-dev-tools
+                         ;; declare reagent only as provided/test dependency
                          reagent/reagent {:mvn/version "2.0.1"}
                          re-frame/re-frame {:mvn/version "1.4.7"}
                          superstructor/re-frame-fetch-fx {:mvn/version "0.4.0"}
