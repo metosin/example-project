@@ -17,16 +17,19 @@ env:
 
 jobs:
   lint:
-    name: clj-kondo
+    name: Lint and format check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Setup clj-kondo
+      - name: Setup clj-kondo and cljfmt
         uses: DeLaGuardo/setup-clojure@13.7.0
         with:
           clj-kondo: 2026.10.26
-      - name: Lint
+          cljfmt: 0.16.6
+      - name: clj-kondo
         run: clj-kondo --lint src test
+      - name: cljfmt check
+        run: ./cljfmt.sh check
 
   test-clj:
     name: Clojure tests

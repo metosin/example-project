@@ -59,7 +59,7 @@ Open questions?
   indented like a `defn` body). `bb format` formats the git-tracked Clojure files,
   `bb format-check` checks them. Clojure-LSP reads the same config, so
   formatting from the editor matches.
-- [CI (GitHub Actions)](./.github/workflows/ci.yml): clj-kondo, Clojure tests
+- [CI (GitHub Actions)](./.github/workflows/ci.yml): clj-kondo, cljfmt check, Clojure tests
   against Postgres, ClojureScript tests with Karma, uberjar build
 - [Dependency submission](./.github/workflows/dependency-submission.yml):
   `pom.xml` generated from `deps.edn` is submitted to GitHub's dependency
