@@ -68,6 +68,9 @@
     ;; just deref it and let Reagent handle everything
     @reaction
     ;; otherwise manage subscription via hooks
+    ;; The branch depends on the rendering component type, which doesn't
+    ;; change between renders, so the conditional hook call is fine here.
+    #_{:clj-kondo/ignore [:uix.core/hook-in-branch]}
     (let [subscribe (use-batched-subscribe reaction)
           get-snapshot (uix/use-callback #(run-reaction reaction) [reaction])]
       (use-sync-external-store subscribe get-snapshot))))

@@ -13,17 +13,17 @@
     "karma": "^6.4.4",
     "karma-chrome-launcher": "^3.2.0",
     "karma-cljs-test": "^0.1.0",
-    "react-refresh": "^0.14.2",
+    "react-refresh": "^0.19.0",
     "shadow-cljs": "3.5.15"
   },
   "dependencies": {
     "@emotion/react": "^11.13.3",
     "@emotion/styled": "^11.13.0",
-    "@js-joda/core": "^5.6.3",
-    "@mui/icons-material": "^6.1.1",
-    "@mui/material": "^6.1.1",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "@js-joda/core": "^6.3.2",
+    "@mui/icons-material": "^9.6.0",
+    "@mui/material": "^9.6.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "use-sync-external-store": "^1.2.2"
   }
 }
