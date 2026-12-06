@@ -10,14 +10,14 @@
                          fi.metosin/reitit-openapi {:mvn/version "0.11.0"}
                          metosin/reitit-swagger-ui {:mvn/version "0.11.0"}
                          aero/aero {:mvn/version "1.1.6"}
-                         integrant/integrant {:mvn/version "0.12.0"}
-                         integrant/repl {:mvn/version "0.3.3"}
+                         integrant/integrant {:mvn/version "1.0.1"}
+                         integrant/repl {:mvn/version "0.5.1"}
                          org.postgresql/postgresql {:mvn/version "42.7.15"}
                          com.github.seancorfield/next.jdbc {:mvn/version "1.4.72"}
                          hiccup/hiccup {:mvn/version "2.0.0"}
                          ;; Honeysql
                          ;; Hugsql
-                         hikari-cp/hikari-cp {:mvn/version "3.1.0"}
+                         hikari-cp/hikari-cp {:mvn/version "4.1.0"}
                          migratus/migratus {:mvn/version "1.6.9"}
                          ring/ring-jetty-adapter {:mvn/version "1.15.6"}
                          metosin/ring-swagger-ui {:mvn/version "5.36.0"}
